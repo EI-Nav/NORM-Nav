@@ -1,0 +1,45 @@
+diff --git a/src/navibot_bringup/config/simulation/nav2_params_sim.yaml b/src/navibot_bringup/config/simulation/nav2_params_sim.yaml
+index ae04a37..beade82 100755
+--- a/src/navibot_bringup/config/simulation/nav2_params_sim.yaml
++++ b/src/navibot_bringup/config/simulation/nav2_params_sim.yaml
+@@ -192,8 +192,8 @@ local_costmap:
+           raytrace_max_range: 6.0
+           obstacle_max_range: 6.0
+           obstacle_min_range: 0.1
+-          min_obstacle_height: 0.1
+-          max_obstacle_height: 0.3
++          min_obstacle_height: -1.0
++          max_obstacle_height: 1.0
+           clearing: true
+           marking: true
+           inf_is_valid: true
+@@ -234,8 +234,8 @@ global_costmap:
+           raytrace_max_range: 6.0
+           obstacle_max_range: 6.0
+           obstacle_min_range: 0.1
+-          min_obstacle_height: 0.1
+-          max_obstacle_height: 0.3
++          min_obstacle_height: -1.0
++          max_obstacle_height: 1.0
+           clearing: true
+           marking: true
+           inf_is_valid: true
+diff --git a/src/navibot_bringup/urdf/NaviBot_sim.xacro b/src/navibot_bringup/urdf/NaviBot_sim.xacro
+index 610b9cc..cc3f9ea 100755
+--- a/src/navibot_bringup/urdf/NaviBot_sim.xacro
++++ b/src/navibot_bringup/urdf/NaviBot_sim.xacro
+@@ -213,10 +213,10 @@
+       <left_joint>base_to_left_rear_wheel</left_joint>
+       <right_joint>base_to_right_rear_wheel</right_joint>
+ 
+-      <wheel_separation>0.13*2</wheel_separation>
+-      <wheel_separation>0.13*2</wheel_separation>
+-      <wheel_diameter>${radius_wheel} * 2</wheel_diameter>
+-      <wheel_diameter>${radius_wheel} * 2</wheel_diameter>
++      <wheel_separation>${0.13*2}</wheel_separation>
++      <wheel_separation>${0.13*2}</wheel_separation>
++      <wheel_diameter>${radius_wheel*2}</wheel_diameter>
++      <wheel_diameter>${radius_wheel*2}</wheel_diameter>
+ 
+       <!-- Set control loop update rate -->
+       <updateRate>100</updateRate>
